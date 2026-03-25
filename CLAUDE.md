@@ -101,6 +101,12 @@ When committing, stage only tracked modified files and new files that are clearl
 - `node_modules/` directories
 - Large binary files (>10MB)
 
+Before staging, ensure `.DS_Store` is listed in the repo's `.gitignore`. If it is not present, add it:
+```bash
+grep -qxF '.DS_Store' .gitignore 2>/dev/null || echo '.DS_Store' >> .gitignore
+```
+If `.gitignore` was modified as a result, stage and include it in the commit. Also run `git rm --cached .DS_Store 2>/dev/null` to untrack any previously tracked `.DS_Store` file.
+
 **ALWAYS stage and commit `.claude/` directories.** The `.claude/` directory inside each project repo contains Claude Code project configuration (settings, CLAUDE.md references, etc.) and MUST be tracked in version control. Do NOT skip or ignore `.claude/` directories — treat them as first-class project files.
 
 **For the `~/claude-config` repo:** Do NOT stage or commit auto-generated plugin cache files. Before staging, run `git checkout -- plugins/blocklist.json plugins/known_marketplaces.json` to discard cache-only changes. Only commit intentional config changes in claude-config (e.g., new skills, rules, memory updates, settings changes). If after discarding cache files there are no remaining changes, skip the repo.
@@ -182,6 +188,7 @@ This sends immediately — no drafts, no MCP server dependency.
 1. **NEVER force push** (`git push --force` or `git push -f`). Never.
 2. **NEVER auto-resolve conflicts**. If both local and remote have changes to the same repo and a simple pull/rebase doesn't work cleanly, FLAG it and move on.
 3. **NEVER commit `.env` files or secrets**. Always check before staging.
+3a. **NEVER commit `.DS_Store` files**. Always ensure `.DS_Store` is in `.gitignore` before staging (see Step 2.6).
 4. **NEVER skip hooks** (`--no-verify`). Let pre-commit hooks run.
 5. **Always fetch before comparing** to ensure you have the latest remote state.
 6. **Process repos independently** — a failure in one repo should NOT stop processing of other repos.
