@@ -166,7 +166,7 @@ curl -s -X POST 'https://api.resend.com/emails' \
   -H 'Authorization: Bearer re_4ynzDviT_7bHGo9Pssa4dUksZTS6oPjiS' \
   -H 'Content-Type: application/json' \
   -d '{
-    "from": "onboarding@resend.dev",
+    "from": "sync-github-repos <onboarding@resend.dev>",
     "to": "sharathck3@gmail.com",
     "subject": "<subject>",
     "html": "<pre><full summary report></pre>"
